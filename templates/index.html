@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Línea de Trenes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    {% if session.get("usuario_nombre") %}
+        <p style="text-align: right;">
+            Bienvenido: <strong>{{ session.get("usuario_nombre") }}</strong>
+            |
+            <a href="/logout">Cerrar sesión</a>
+        </p>
+    {% endif %}
+
+    <h1>Sistema Línea de Trenes</h1>
+
+    <p>Bienvenido al sistema de compra y reserva de boletos.</p>
+
+    {% if session.get("usuario_id") %}
+
+        {% if session.get("usuario_rol") == "admin" %}
+
+            <h2>Opciones de administrador</h2>
+
+            <ul>
+                <li><a href="/rutas">Administrar rutas y precios</a></li>
+                <li><a href="/horarios">Administrar horarios y asientos</a></li>
+                <li><a href="/boletos">Ver boletos comprados</a></li>
+                <li><a href="/reservas">Ver reservas realizadas</a></li>
+            </ul>
+
+        {% else %}
+
+            <h2>Opciones de cliente</h2>
+
+            <ul>
+                <li><a href="/comprar">Comprar boleto</a></li>
+                <li><a href="/reservar">Reservar boleto</a></li>
+                <li><a href="/mis-ordenes">Mis órdenes</a></li>
+            </ul>
+
+        {% endif %}
+
+    {% else %}
+
+        <ul>
+            <li><a href="/login">Iniciar sesión</a></li>
+            <li><a href="/registro">Crear usuario</a></li>
+        </ul>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

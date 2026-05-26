@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Ruta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Editar Ruta</h1>
+
+    <form method="POST">
+        <label>Origen:</label>
+        <input type="text" name="origen" value="{{ ruta.origen }}" required>
+
+        <br><br>
+
+        <label>Destino:</label>
+        <input type="text" name="destino" value="{{ ruta.destino }}" required>
+
+        <br><br>
+
+        <label>Precio:</label>
+        <input type="number" step="0.01" name="precio" value="{{ ruta.precio }}" required>
+
+        <br><br>
+
+        <button type="submit">Actualizar Ruta</button>
+    </form>
+
+    <br>
+
+    <a href="/rutas">Volver a rutas</a>
+
+</div>
+
+</body>
+</html>

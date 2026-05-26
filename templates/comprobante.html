@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comprobante</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Comprobante de Boleto</h1>
+
+    {% if boleto %}
+
+        <div class="card">
+            <p><strong>No. Boleto:</strong> {{ boleto.id }}</p>
+            <p><strong>Cliente:</strong> {{ boleto.cliente }}</p>
+            <p><strong>Ruta:</strong> {{ boleto.origen }} → {{ boleto.destino }}</p>
+            <p><strong>Fecha:</strong> {{ boleto.fecha }}</p>
+            <p><strong>Hora:</strong> {{ boleto.hora }}</p>
+            <p><strong>Precio:</strong> Q{{ boleto.precio }}</p>
+            <p><strong>Forma de pago:</strong> {{ boleto.forma_pago }}</p>
+            <p><strong>Estado:</strong> {{ boleto.estado }}</p>
+        </div>
+
+    {% else %}
+
+        <p>No se encontró el boleto.</p>
+
+    {% endif %}
+
+    <br>
+
+    {% if session.get("usuario_rol") != "admin" %}
+        <a href="/comprar">Comprar otro boleto</a>
+        <br><br>
+    {% endif %}
+
+    <a href="/">Volver al inicio</a>
+
+</div>
+
+</body>
+</html>

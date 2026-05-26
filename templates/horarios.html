@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Horarios</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Administración de Horarios</h1>
+
+    <form method="POST">
+        <label>Ruta:</label>
+        <select name="ruta_id" required>
+            {% for ruta in rutas %}
+                <option value="{{ ruta.id }}">
+                    {{ ruta.origen }} → {{ ruta.destino }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Fecha:</label>
+        <input type="date" name="fecha" required>
+
+        <br><br>
+
+        <label>Hora:</label>
+        <input type="time" name="hora" required>
+
+        <br><br>
+
+        <label>Asientos disponibles:</label>
+        <input type="number" name="asientos_disponibles" value="40" required>
+
+        <br><br>
+
+        <button type="submit">Guardar Horario</button>
+    </form>
+
+    <hr>
+
+    <h2>Horarios Registrados</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Ruta</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Asientos Disponibles</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for horario in horarios %}
+        <tr>
+            <td>{{ horario.id }}</td>
+            <td>{{ horario.origen }} → {{ horario.destino }}</td>
+            <td>{{ horario.fecha }}</td>
+            <td>{{ horario.hora }}</td>
+            <td>{{ horario.asientos_disponibles }}</td>
+            <td>
+                <a href="/horarios/editar/{{ horario.id }}">Editar</a>
+                |
+                <a href="/horarios/eliminar/{{ horario.id }}" onclick="return confirm('¿Seguro que deseas eliminar este horario?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <a href="/">Volver al inicio</a>
+</div>
+</body>
+</html>

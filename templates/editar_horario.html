@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Horario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Editar Horario</h1>
+
+    <form method="POST">
+        <label>Ruta:</label>
+        <select name="ruta_id" required>
+            {% for ruta in rutas %}
+                <option value="{{ ruta.id }}" {% if ruta.id == horario.ruta_id %}selected{% endif %}>
+                    {{ ruta.origen }} → {{ ruta.destino }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Fecha:</label>
+        <input type="date" name="fecha" value="{{ horario.fecha }}" required>
+
+        <br><br>
+
+        <label>Hora:</label>
+        <input type="time" name="hora" value="{{ horario.hora }}" required>
+
+        <br><br>
+
+        <label>Asientos disponibles:</label>
+        <input type="number" name="asientos_disponibles" value="{{ horario.asientos_disponibles }}" required>
+
+        <br><br>
+
+        <button type="submit">Actualizar Horario</button>
+    </form>
+
+    <br>
+
+    <a href="/horarios">Volver a horarios</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #13072f;
+    margin: 0;
+    padding: 0;
+    color: #13072f;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+    background-color: #ffffff;
+    padding: 34px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    border-top: 6px solid #f9b21a;
+}
+
+h1 {
+    color: #13072f;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: #13072f;
+    margin-top: 25px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #13072f;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin: 12px 0;
+}
+
+a {
+    color: #13072f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #f9b21a;
+}
+
+form {
+    margin-top: 20px;
+}
+
+label {
+    font-weight: bold;
+    color: #13072f;
+}
+
+input, select {
+    width: 100%;
+    max-width: 470px;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #c9c9d3;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: #13072f;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #f9b21a;
+    box-shadow: 0 0 6px rgba(249, 178, 26, 0.65);
+}
+
+button {
+    background-color: #f9b21a;
+    color: #13072f;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #13072f;
+    color: #ffffff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #13072f;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    border-bottom: 4px solid #f9b21a;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    text-align: center;
+    color: #13072f;
+}
+
+tr:nth-child(even) {
+    background-color: #fff8e6;
+}
+
+tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+.card {
+    border: 1px solid #f0d999;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 20px;
+    background-color: #fffaf0;
+}
+
+.btn-danger,
+a[href*="eliminar"],
+a[href*="cancelar"] {
+    color: #c0392b;
+}
+
+.btn-danger:hover,
+a[href*="eliminar"]:hover,
+a[href*="cancelar"]:hover {
+    color: #8e241b;
+}
+
+.user-bar {
+    text-align: right;
+    margin-bottom: 20px;
+    color: #13072f;
+}
+
+.menu-link {
+    display: inline-block;
+    background-color: #f9b21a;
+    color: #13072f;
+    padding: 13px 20px;
+    border-radius: 9px;
+    margin: 7px 0;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(249, 178, 26, 0.25);
+}
+
+.menu-link:hover {
+    background-color: #13072f;
+    color: #ffffff;
+}

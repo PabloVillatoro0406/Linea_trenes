@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar Boleto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Reserva de Boletos</h1>
+
+    <form method="POST">
+        <label>Seleccione ruta y horario:</label>
+        <select name="horario_id" required>
+            {% for horario in horarios %}
+                <option value="{{ horario.id }}">
+                    {{ horario.origen }} → {{ horario.destino }} |
+                    {{ horario.fecha }} |
+                    {{ horario.hora }} |
+                    Q{{ horario.precio }} |
+                    Asientos: {{ horario.asientos_disponibles }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <p><strong>Forma de pago:</strong> Pago pendiente en caja</p>
+
+        <button type="submit">Reservar Boleto</button>
+    </form>
+
+    <br>
+
+    <a href="/">Volver al inicio</a>
+
+</div>
+
+</body>
+</html>

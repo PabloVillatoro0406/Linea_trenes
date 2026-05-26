@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Boletos Comprados</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Boletos Comprados</h1>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Ruta</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Precio</th>
+            <th>Forma de pago</th>
+            <th>Estado</th>
+            <th>Comprobante</th>
+        </tr>
+
+        {% for boleto in boletos %}
+        <tr>
+            <td>{{ boleto.id }}</td>
+            <td>{{ boleto.cliente }}</td>
+            <td>{{ boleto.origen }} → {{ boleto.destino }}</td>
+            <td>{{ boleto.fecha }}</td>
+            <td>{{ boleto.hora }}</td>
+            <td>Q{{ boleto.precio }}</td>
+            <td>{{ boleto.forma_pago }}</td>
+            <td>{{ boleto.estado }}</td>
+            <td>
+                <a href="/comprobante/{{ boleto.id }}">Ver comprobante</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <a href="/">Volver al inicio</a>
+</div>
+</body>
+</html>

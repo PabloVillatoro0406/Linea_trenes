@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Órdenes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <p style="text-align: right;">
+        Bienvenido: <strong>{{ session.get("usuario_nombre") }}</strong>
+        |
+        <a href="/logout">Cerrar sesión</a>
+    </p>
+
+    <h1>Mis Órdenes</h1>
+
+    <p>Aquí puedes ver tus boletos comprados y tus reservas realizadas.</p>
+
+    {% if ordenes %}
+
+        <table border="1">
+            <tr>
+                <th>Tipo</th>
+                <th>ID</th>
+                <th>Ruta</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Precio</th>
+                <th>Método de pago</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+
+            {% for orden in ordenes %}
+            <tr>
+                <td>{{ orden.tipo }}</td>
+                <td>{{ orden.id }}</td>
+                <td>{{ orden.origen }} → {{ orden.destino }}</td>
+                <td>{{ orden.fecha }}</td>
+                <td>{{ orden.hora }}</td>
+                <td>Q{{ orden.precio }}</td>
+                <td>{{ orden.forma_pago }}</td>
+                <td>{{ orden.estado }}</td>
+                <td>
+                    {% if orden.tipo == "Reserva" and orden.estado != "cancelada" %}
+                        <a href="/mis-ordenes/cancelar-reserva/{{ orden.id }}"
+                           onclick="return confirm('¿Seguro que deseas cancelar esta reserva?')">
+                            Cancelar reserva
+                        </a>
+                    {% elif orden.tipo == "Boleto" %}
+                        No reembolsable
+                    {% else %}
+                        Sin acciones
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    {% else %}
+
+        <p>No tienes órdenes registradas todavía.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Volver al inicio</a>
+
+</div>
+
+</body>
+</html>

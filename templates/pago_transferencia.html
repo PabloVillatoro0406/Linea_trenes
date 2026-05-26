@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pago por Transferencia</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Reserva pendiente de pago</h1>
+
+    <p>Tu boleto ha quedado reservado temporalmente.</p>
+
+    <h2>Datos para realizar la transferencia</h2>
+
+    <p><strong>Banco:</strong> Banco Industrial</p>
+    <p><strong>No. de cuenta:</strong> 002-456789-0</p>
+    <p><strong>Nombre:</strong> Línea de Trenes Guatemala</p>
+    <p><strong>Monto a pagar:</strong> Q{{ boleto.precio }}</p>
+
+    <hr>
+
+    <h2>Detalle del boleto</h2>
+
+    <p><strong>No. Boleto:</strong> {{ boleto.id }}</p>
+    <p><strong>Cliente:</strong> {{ boleto.cliente }}</p>
+    <p><strong>Ruta:</strong> {{ boleto.origen }} → {{ boleto.destino }}</p>
+    <p><strong>Fecha:</strong> {{ boleto.fecha }}</p>
+    <p><strong>Hora:</strong> {{ boleto.hora }}</p>
+    <p><strong>Estado actual:</strong> {{ boleto.estado }}</p>
+
+    <br>
+
+    <form method="POST" action="/confirmar-pago/{{ boleto.id }}">
+        <button type="submit">Pago realizado</button>
+    </form>
+
+    <br>
+
+    <a href="/comprar">Volver</a>
+</div>
+</body>
+</html>
